@@ -34,8 +34,8 @@ class SocketService {
     final sessionData = await SessionService().getUserData();
     final userId = sessionData?['_id'];
 
-    // Convertir http://ip:3000/api -> http://ip:3000
-    final baseUrl = ApiConfig.baseUrl.replaceAll('/api', '');
+    // Convertir https://host/api -> https://host
+    final baseUrl = ApiConfig.baseUrl.replaceFirst(RegExp(r'/api/?$'), '');
 
     _socket = IO.io(baseUrl, <String, dynamic>{
       'transports': ['websocket'],
